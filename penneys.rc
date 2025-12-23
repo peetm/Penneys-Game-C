@@ -1,0 +1,141 @@
+/*--------------------------------------------------------------------------
+   PENNEYS.RC -- Resource script for Penney's Game Analyzer
+  --------------------------------------------------------------------------*/
+
+#include <windows.h>
+#include "penneys.h"
+
+Penneys MENU
+{
+    POPUP "&Analysis"
+    {
+        MENUITEM "&Waiting Times...",      IDM_WAITING_TIMES
+        MENUITEM "&Best Counters...",      IDM_BEST_COUNTERS
+        MENUITEM "&Dominance Matrix...",   IDM_DOMINANCE_MATRIX
+        MENUITEM "&Optimal Strategy...",   IDM_OPTIMAL_STRATEGY
+        MENUITEM SEPARATOR
+        MENUITEM "&Play Game...",          IDM_PLAY_GAME
+    }
+    POPUP "&Options"
+    {
+        MENUITEM "Choose &Font...",        IDM_CHOOSE_FONT
+    }
+    POPUP "&Help"
+    {
+        MENUITEM "&About...",              IDM_ABOUT
+    }
+}
+
+/*--------------------------------------------------------------------------
+   About Dialog Box
+  --------------------------------------------------------------------------*/
+
+AboutBox DIALOG 20, 20, 180, 100
+STYLE WS_POPUP | WS_DLGFRAME
+{
+    CTEXT "Penney's Game Analyzer"              -1,  0, 12, 180, 8
+    CTEXT "for Microsoft Windows"               -1,  0, 22, 180, 8
+    CTEXT ""                                    -1,  0, 32, 180, 8
+    CTEXT "Demonstrating Non-Transitive"        -1,  0, 42, 180, 8
+    CTEXT "Coin-Flip Patterns"                  -1,  0, 52, 180, 8
+    DEFPUSHBUTTON "OK"                       IDOK, 70, 75,  40, 14
+}
+
+/*--------------------------------------------------------------------------
+   Waiting Times Dialog Box
+  --------------------------------------------------------------------------*/
+
+WaitingBox DIALOG 10, 10, 340, 220
+STYLE WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Waiting Times Analysis"
+{
+    LTEXT "Number of simulations:"             -1,  10, 12,  80, 8
+    EDITTEXT                      IDD_WAITING_SIMS,  95, 10,  50, 12, ES_NUMBER
+    PUSHBUTTON "Run Analysis"      IDD_RUN_WAITING, 155, 10,  60, 14
+    
+    LTEXT "Results:"                           -1,  10, 32, 320, 8
+    EDITTEXT                          IDC_RESULTS,  10, 42, 320, 150, 
+            ES_MULTILINE | ES_READONLY | WS_VSCROLL | WS_BORDER
+    
+    DEFPUSHBUTTON "Close"                  IDCANCEL, 280, 200, 50, 14
+}
+
+/*--------------------------------------------------------------------------
+   Best Counters Dialog Box
+  --------------------------------------------------------------------------*/
+
+MatchupBox DIALOG 10, 10, 340, 220
+STYLE WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Best Counters Analysis"
+{
+    LTEXT "Games per matchup:"                 -1,  10, 12,  80, 8
+    EDITTEXT                      IDD_MATCHUP_GAMES,  95, 10,  50, 12, ES_NUMBER
+    PUSHBUTTON "Run Analysis"      IDD_RUN_MATCHUP, 155, 10,  60, 14
+    
+    LTEXT "Results:"                           -1,  10, 32, 320, 8
+    EDITTEXT                          IDC_RESULTS,  10, 42, 320, 150, 
+            ES_MULTILINE | ES_READONLY | WS_VSCROLL | WS_BORDER
+    
+    DEFPUSHBUTTON "Close"                  IDCANCEL, 280, 200, 50, 14
+}
+
+/*--------------------------------------------------------------------------
+   Dominance Matrix Dialog Box
+  --------------------------------------------------------------------------*/
+
+MatrixBox DIALOG 10, 10, 700, 550
+STYLE WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MAXIMIZEBOX
+CAPTION "Dominance Matrix"
+{
+    LTEXT "Games per matchup:"                 -1,  10, 12,  80, 8
+    EDITTEXT                       IDD_MATRIX_GAMES,  95, 10,  50, 12, ES_NUMBER
+    PUSHBUTTON "Run Analysis"       IDD_RUN_MATRIX, 155, 10,  60, 14
+    
+    LTEXT "Matrix (Row vs Column Win %):"     -1,  10, 32, 680, 8
+    
+    DEFPUSHBUTTON "Close"                  IDCANCEL, 640, 525, 50, 14
+}
+
+/*--------------------------------------------------------------------------
+   Optimal Strategy Dialog Box
+  --------------------------------------------------------------------------*/
+
+StrategyBox DIALOG 10, 10, 340, 220
+STYLE WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Optimal Strategy"
+{
+    LTEXT "Games for verification:"            -1,  10, 12,  80, 8
+    EDITTEXT                     IDD_STRATEGY_GAMES,  95, 10,  50, 12, ES_NUMBER
+    PUSHBUTTON "Calculate"       IDD_RUN_STRATEGY, 155, 10,  60, 14
+    
+    LTEXT "Results:"                           -1,  10, 32, 320, 8
+    EDITTEXT                          IDC_RESULTS,  10, 42, 320, 150, 
+            ES_MULTILINE | ES_READONLY | WS_VSCROLL | WS_BORDER
+    
+    DEFPUSHBUTTON "Close"                  IDCANCEL, 280, 200, 50, 14
+}
+
+/*--------------------------------------------------------------------------
+   Play Game Dialog Box
+  --------------------------------------------------------------------------*/
+
+PlayBox DIALOG 10, 10, 340, 220
+STYLE WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Play Penney's Game"
+{
+    LTEXT "Player 1 Pattern:"                  -1,  10, 12,  70, 8
+    COMBOBOX                        IDD_PATTERN1,  85, 10,  50, 100,
+            CBS_DROPDOWNLIST | WS_VSCROLL
+    
+    LTEXT "Player 2 Pattern:"                  -1, 180, 12,  70, 8
+    COMBOBOX                        IDD_PATTERN2, 255, 10,  50, 100,
+            CBS_DROPDOWNLIST | WS_VSCROLL
+    
+    PUSHBUTTON "Simulate 1000 Games" IDD_SIMULATE, 110, 30,  120, 16
+    
+    LTEXT "Results:"                           -1,  10, 55, 320, 8
+    EDITTEXT                          IDC_RESULTS,  10, 65, 320, 130, 
+            ES_MULTILINE | ES_READONLY | WS_VSCROLL | WS_BORDER
+    
+    DEFPUSHBUTTON "Close"                  IDCANCEL, 280, 200, 50, 14
+}

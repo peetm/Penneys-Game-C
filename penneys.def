@@ -1,0 +1,23 @@
+; PENNEYS.DEF module definition file
+
+NAME         PENNEYS
+
+DESCRIPTION  'Penney''s Game Analyzer (c) 1988'
+
+EXETYPE      WINDOWS
+
+STUB         'WINSTUB.EXE'
+
+CODE         PRELOAD MOVEABLE DISCARDABLE
+DATA         PRELOAD MOVEABLE MULTIPLE
+
+HEAPSIZE     4096
+STACKSIZE    8192
+
+EXPORTS      WndProc
+             AboutDlgProc
+             WaitingDlgProc
+             MatchupDlgProc
+             MatrixDlgProc
+             StrategyDlgProc
+             PlayDlgProc
